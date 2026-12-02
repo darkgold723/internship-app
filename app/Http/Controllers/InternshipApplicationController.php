@@ -10,22 +10,12 @@ class InternshipApplicationController extends Controller
 {
     public function index()
     {
-        // BLOCK ADMIN FROM ACCESSING THE USER PAGE
-        if (Auth::user()->role === 'admin') {
-            return redirect()->route('admin.applications');
-        }
-
         $applications = Auth::user()->internshipApplications()->latest()->get();
         return view('applications.index', compact('applications'));
     }
 
     public function create()
     {
-        // BLOCK ADMIN FROM CREATING RECORDS
-        if (Auth::user()->role === 'admin') {
-            return redirect()->route('admin.applications');
-        }
-
         return view('applications.create');
     }
 
@@ -34,13 +24,14 @@ class InternshipApplicationController extends Controller
         $data = $request->validate([
             'company_name' => 'required|string|max:255',
             'position' => 'required|string|max:255',
+            'state' => 'required|string',
             'apply_date' => 'required|date',
             'remarks' => 'nullable|string',
         ]);
 
         Auth::user()->internshipApplications()->create($data);
 
-        return redirect()->route('applications.index');
+        return redirect()->route('dashboard')->with('success', 'Application submitted!');
     }
 
     public function edit(InternshipApplication $application)
@@ -56,18 +47,19 @@ class InternshipApplicationController extends Controller
         $data = $request->validate([
             'company_name' => 'required|string|max:255',
             'position' => 'required|string|max:255',
+            'state' => 'required|string',
             'apply_date' => 'required|date',
             'remarks' => 'nullable|string',
         ]);
 
         $application->update($data);
-        return redirect()->route('applications.index');
+        return redirect()->route('dashboard')->with('success', 'Application updated!');
     }
 
     public function destroy(InternshipApplication $application)
     {
         abort_if($application->user_id !== Auth::id() || $application->status !== 'pending', 403);
         $application->delete();
-        return redirect()->route('applications.index');
+        return redirect()->route('dashboard')->with('success', 'Application deleted!');
     }
 }

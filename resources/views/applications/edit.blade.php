@@ -1,36 +1,57 @@
 <x-app-layout>
-    <div style="padding: 40px;">
-        <div style="background: white; padding: 20px; border-radius: 8px;">
-            <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px;">Edit Internship Application</h2>
-            
-            <form method="POST" action="{{ route('applications.update', $application) }}">
-                @csrf
-                @method('PUT')
-                
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Company Name</label>
-                    <input type="text" name="company_name" value="{{ $application->company_name }}" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required>
-                </div>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Edit Internship Application') }}
+        </h2>
+    </x-slot>
 
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Position</label>
-                    <input type="text" name="position" value="{{ $application->position }}" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required>
-                </div>
+    <div class="py-12">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-gray-200">
+                <div class="p-8 text-gray-900">
+                    <form method="POST" action="{{ route('applications.update', $application) }}">
+                        @csrf
+                        @method('PUT')
+                        
+                        <div class="mb-4">
+                            <label class="block font-medium text-sm text-gray-700">Company Name</label>
+                            <input type="text" name="company_name" value="{{ $application->company_name }}" class="block mt-1 w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm" required>
+                        </div>
 
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Apply Date</label>
-                    <input type="date" name="apply_date" value="{{ $application->apply_date }}" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required>
-                </div>
+                        <div class="mb-4">
+                            <label class="block font-medium text-sm text-gray-700">Position</label>
+                            <input type="text" name="position" value="{{ $application->position }}" class="block mt-1 w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm" required>
+                        </div>
 
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Remarks (Optional)</label>
-                    <textarea name="remarks" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" rows="3">{{ $application->remarks }}</textarea>
-                </div>
+                        <div class="mb-4">
+                            <label class="block font-medium text-sm text-gray-700">State / Negeri</label>
+                            <select name="state" class="block mt-1 w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm bg-white text-gray-900" required>
+                                <option value="">-- Select State --</option>
+                                @foreach(['Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu', 'Kuala Lumpur', 'Labuan', 'Putrajaya'] as $state)
+                                    <option value="{{ $state }}" {{ $application->state == $state ? 'selected' : '' }}>{{ $state }}</option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                <button type="submit" style="background-color: blue; color: white; padding: 12px 24px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer;">
-                    Update Application
-                </button>
-            </form>
+                        <div class="mb-4">
+                            <label class="block font-medium text-sm text-gray-700">Apply Date</label>
+                            <input type="date" name="apply_date" value="{{ $application->apply_date }}" class="block mt-1 w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm" required>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block font-medium text-sm text-gray-700">Remarks (Optional)</label>
+                            <textarea name="remarks" rows="3" class="block mt-1 w-full border-gray-300 focus:border-blue-500 focus:ring-blue-500 rounded-lg shadow-sm">{{ $application->remarks }}</textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end space-x-3">
+                            <a href="{{ route('dashboard') }}" class="text-gray-600 hover:text-gray-900 font-medium text-sm">Cancel</a>
+                            <button type="submit" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-blue-700 transition">
+                                Update Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 </x-app-layout>

@@ -1,46 +1,66 @@
 <x-app-layout>
-    <div class="py-12 max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 shadow-sm sm:rounded-lg">
-            <h2 class="text-xl font-bold mb-4">Admin: Application History</h2>
+    <div class="py-10 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             
-            @if(session('success'))
-                <div class="bg-green-100 text-green-700 p-3 mb-4 rounded">
-                    {{ session('success') }}
+            <div class="bg-gradient-to-r from-gray-800 to-gray-900 overflow-hidden shadow-xl sm:rounded-2xl relative">
+                <div class="p-8 text-white flex flex-col sm:flex-row justify-between items-center relative z-10">
+                    <div>
+                        <h3 class="text-2xl font-bold">Application History 📜</h3>
+                        <p class="text-gray-300 mt-2">View all approved and rejected applications.</p>
+                    </div>
                 </div>
-            @endif
+            </div>
 
-            @if($applications->isEmpty())
-                <p class="text-gray-500">No history found. You haven't approved or rejected anything yet.</p>
-            @else
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-gray-100 border-b">
-                                <th class="p-3">Student Name</th>
-                                <th class="p-3">Company</th>
-                                <th class="p-3">Position</th>
-                                <th class="p-3">Date Applied</th>
-                                <th class="p-3">Final Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($applications as $app)
-                                <tr class="border-b hover:bg-gray-50">
-                                    <td class="p-3">{{ $app->user->name }}</td>
-                                    <td class="p-3 font-bold">{{ $app->company_name }}</td>
-                                    <td class="p-3">{{ $app->position }}</td>
-                                    <td class="p-3">{{ $app->apply_date }}</td>
-                                    <td class="p-3">
-                                        <span class="font-bold {{ $app->status === 'approved' ? 'text-green-600' : 'text-red-600' }}">
-                                            {{ strtoupper($app->status) }}
-                                        </span>
-                                    </td>
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-gray-200">
+                <div class="p-6 text-gray-900">
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider">
+                                    <th class="p-4 font-bold border-b border-gray-200">Student</th>
+                                    <th class="p-4 font-bold border-b border-gray-200">Company & Position</th>
+                                    <th class="p-4 font-bold border-b border-gray-200">Status</th>
+                                    <th class="p-4 font-bold border-b border-gray-200">Date Submitted</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 bg-white">
+                                @forelse($applications as $app)
+                                    <tr class="hover:bg-gray-50 transition duration-150">
+                                        <td class="p-4">
+                                            <div class="font-semibold text-gray-800">{{ $app->user->name }}</div>
+                                            <div class="text-xs text-gray-500">{{ $app->user->email }}</div>
+                                        </td>
+                                        <td class="p-4 text-gray-800 font-medium">
+                                            {{ $app->company_name }} <br>
+                                            <span class="text-sm text-gray-500 font-normal">{{ $app->position }} ({{ $app->state }})</span>
+                                        </td>
+                                        <td class="p-4">
+                                            @if($app->status === 'approved')
+                                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-green-100 text-green-800 border border-green-200">Approved</span>
+                                            @else
+                                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800 border border-red-200">Rejected</span>
+                                                @if($app->reject_reason)
+                                                    <div class="text-xs text-red-600 mt-1 max-w-[200px] break-words">
+                                                        {{ $app->reject_reason }}
+                                                    </div>
+                                                @endif
+                                            @endif
+                                        </td>
+                                        <td class="p-4 text-gray-500">{{ $app->updated_at->format('d M Y') }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="p-8 text-center text-gray-500">
+                                            No history found yet.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            @endif
+            </div>
+
         </div>
     </div>
 </x-app-layout>
